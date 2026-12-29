@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>结算 · 素埏手作陶瓷｜电商店铺 · Visual Coding 网站开发 · 专家</title>
+<meta name="description" content="素埏手作陶瓷器具店铺演示站点：校验收货信息后给出订单确认。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/store.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">埏</span>
+      <span class="brand-name">素埏</span>
+      <span class="brand-sub">手作陶瓷器具</span>
+    </a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="index.html">← 全部器物</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <h1 class="page-title">结算</h1>
+
+  <div class="checkout" id="checkout">
+    <section class="form-card" id="form-card" aria-labelledby="form-heading">
+      <h2 class="section-title" id="form-heading">收货信息</h2>
+      <form id="checkout-form" novalidate>
+        <div class="field" id="field-name">
+          <label for="f-name">收货人姓名</label>
+          <input id="f-name" name="name" type="text" autocomplete="off" aria-describedby="err-name">
+          <p class="field-error" id="err-name" aria-live="polite"></p>
+        </div>
+        <div class="field" id="field-phone">
+          <label for="f-phone">手机号</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="off" aria-describedby="err-phone">
+          <p class="field-error" id="err-phone" aria-live="polite"></p>
+        </div>
+        <div class="field" id="field-address">
+          <label for="f-address">收货地址</label>
+          <textarea id="f-address" name="address" rows="3" autocomplete="off" aria-describedby="err-address"></textarea>
+          <p class="field-error" id="err-address" aria-live="polite"></p>
+        </div>
+        <button type="submit" class="btn" id="submit-order">提交订单</button>
+      </form>
+    </section>
+
+    <aside class="summary" id="summary" aria-label="订单摘要">
+      <h2 class="section-title">订单摘要</h2>
+      <ul class="cart-lines" data-cart-lines data-readonly></ul>
+      <div class="empty empty-cart" data-cart-empty hidden>
+        <p class="empty-title">购物车还是空的</p>
+        <p class="empty-text">先去挑几件器物，再回来结算。</p>
+        <a class="btn btn-ghost" href="index.html">去逛逛</a>
+      </div>
+      <div data-cart-summary>
+        <dl class="totals">
+          <div class="totals-row"><dt>合计</dt><dd data-role="subtotal">¥0.00</dd></div>
+          <div class="totals-row"><dt>满减</dt><dd data-role="discount">¥0.00</dd></div>
+          <div class="totals-row"><dt>运费</dt><dd data-role="shipping">¥0.00</dd></div>
+          <div class="totals-row is-total"><dt>应付</dt><dd data-role="total">¥0.00</dd></div>
+        </dl>
+        <p class="promo-hint" data-role="promo-hint" aria-live="polite"></p>
+      </div>
+    </aside>
+
+    <section class="confirm" id="order-confirm" aria-labelledby="confirm-title" hidden>
+      <div class="confirm-head">
+        <h2 class="section-title" id="confirm-title" tabindex="-1">订单已确认</h2>
+        <p class="confirm-no" id="confirm-no"></p>
+      </div>
+      <p class="confirm-note">这是演示订单，不会真的发货，也没有扣款。</p>
+
+      <h3>收货信息</h3>
+      <dl class="confirm-info" id="confirm-info"></dl>
+
+      <h3>订单明细</h3>
+      <table class="spec-table" id="confirm-table">
+        <thead>
+          <tr>
+            <th scope="col">器物</th>
+            <th scope="col">规格</th>
+            <th scope="col">数量</th>
+            <th scope="col">单价</th>
+            <th scope="col">小计</th>
+          </tr>
+        </thead>
+        <tbody id="confirm-body"></tbody>
+      </table>
+
+      <dl class="totals">
+        <div class="totals-row"><dt>合计</dt><dd id="confirm-subtotal">¥0.00</dd></div>
+        <div class="totals-row"><dt>满减</dt><dd id="confirm-discount">¥0.00</dd></div>
+        <div class="totals-row"><dt>运费</dt><dd id="confirm-shipping">¥0.00</dd></div>
+        <div class="totals-row is-total"><dt>应付</dt><dd id="confirm-total">¥0.00</dd></div>
+      </dl>
+
+      <a class="btn" href="index.html">继续逛逛</a>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>素埏手作陶瓷器具 · 演示站点：自拟委托样本，不接真实订单与支付。</p>
+</footer>
+
+<script src="src/sku_data.js"></script>
+<script src="src/derive.js"></script>
+<script src="src/cart_store.js"></script>
+<script>
+/* 结算页：校验姓名、手机号、地址；通过后给出订单确认并清空购物车。 */
+(function () {
+  'use strict';
+
+  var D = window.ShopDerive;
+  var C = window.ShopCart;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  var wrap = $('checkout');
+  var card = $('form-card');
+  var summary = $('summary');
+  var confirm = $('order-confirm');
+  var form = $('checkout-form');
+
+  var fields = {
+    name: { input: $('f-name'), box: $('field-name'), err: $('err-name') },
+    phone: { input: $('f-phone'), box: $('field-phone'), err: $('err-phone') },
+    address: { input: $('f-address'), box: $('field-address'), err: $('err-address') }
+  };
+
+  var NAME_CHARS = 'A-Za-z\\u3400-\\u4dbf\\u4e00-\\u9fff·';
+  var RULES = [
+    {
+      key: 'name',
+      test: function (v) {
+        return new RegExp('^[' + NAME_CHARS + ']+(?: [' + NAME_CHARS + ']+)*$').test(v) && v.length >= 2 && v.length <= 20
+          && v.charAt(0) !== '·' && v.charAt(v.length - 1) !== '·';
+      },
+      message: '姓名需 2–20 个字符，只能是汉字、字母、空格或间隔号，首尾不能是空格或间隔号'
+    },
+    {
+      key: 'phone',
+      test: function (v) { return /^1[3-9]\d{9}$/.test(v); },
+      message: '手机号需 11 位数字，以 1 开头、第二位是 3–9，不能有空格或短横线'
+    },
+    {
+      key: 'address',
+      test: function (v) { return v.length >= 10 && v.length <= 60 && /[省市区县]/.test(v) && !/[\r\n]/.test(v); },
+      message: '地址需 10–60 个字符的单行文本，并包含「省」「市」「区」或「县」'
+    }
+  ];
+
+  function setError(field, message) {
+    field.err.textContent = message;
+    field.box.classList.toggle('is-invalid', message !== '');
+    field.input.setAttribute('aria-invalid', message !== '' ? 'true' : 'false');
+  }
+
+  /* show 为 false 时只清掉已经改对的项，不提前报新错。 */
+  function validate(show) {
+    var firstBad = null;
+    RULES.forEach(function (rule) {
+      var field = fields[rule.key];
+      if (rule.test(field.input.value)) setError(field, '');
+      else if (show) {
+        setError(field, rule.message);
+        if (!firstBad) firstBad = field;
+      }
+    });
+    return firstBad;
+  }
+
+  function renderConfirm(number, info, lines, totals) {
+    $('confirm-no').textContent = '订单号 ' + number;
+    var dl = $('confirm-info');
+    dl.textContent = '';
+    [['收货人', info.name], ['手机号', info.phone], ['地址', info.address]].forEach(function (pair) {
+      dl.appendChild(el('dt', '', pair[0]));
+      dl.appendChild(el('dd', '', pair[1]));
+    });
+
+    var body = $('confirm-body');
+    body.textContent = '';
+    lines.forEach(function (line) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-sku', line.sku);
+      tr.appendChild(el('td', '', line.title));
+      tr.appendChild(el('td', '', line.glaze + ' · ' + D.sizeLabel(line.size_ml)));
+      tr.appendChild(el('td', '', String(line.qty)));
+      tr.appendChild(el('td', '', D.formatCents(line.unit_price_cents)));
+      tr.appendChild(el('td', '', D.formatCents(line.unit_price_cents * line.qty)));
+      body.appendChild(tr);
+    });
+
+    $('confirm-subtotal').textContent = D.formatCents(totals.subtotal);
+    $('confirm-discount').textContent = totals.discount > 0 ? D.formatCents(-totals.discount) : D.formatCents(0);
+    $('confirm-shipping').textContent = D.formatCents(totals.shipping);
+    $('confirm-total').textContent = D.formatCents(totals.total);
+  }
+
+  function placeOrder() {
+    var lines = C.lines();
+    if (!lines.length) return;
+    var totals = C.totals();
+    var info = {
+      name: fields.name.input.value,
+      phone: fields.phone.input.value,
+      address: fields.address.input.value
+    };
+    var order = C.nextOrderNo();
+    C.commitOrderNo(order.seq);
+    C.clear();
+    renderConfirm(order.number, info, lines, totals);
+    wrap.classList.add('is-done');
+    card.hidden = true;
+    summary.hidden = true;
+    confirm.hidden = false;
+    $('confirm-title').focus();
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!C.lines().length) return;
+    var firstBad = validate(true);
+    if (firstBad) {
+      firstBad.input.focus();
+      return;
+    }
+    placeOrder();
+  });
+
+  Object.keys(fields).forEach(function (key) {
+    fields[key].input.addEventListener('input', function () { validate(false); });
+  });
+
+  function syncEmpty(lines) {
+    if (!confirm.hidden) return;
+    card.hidden = lines.length === 0;
+  }
+  C.onChange(syncEmpty);
+  syncEmpty(C.lines());
+})();
+</script>
+</body>
+</html>

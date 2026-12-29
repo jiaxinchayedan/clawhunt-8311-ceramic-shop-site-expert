@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F3EEE3"/>
+      <stop offset="0.42" stop-color="#EFE8DA"/>
+      <stop offset="1" stop-color="#BAB5AA"/>
+    </linearGradient>
+    <clipPath id="c"><path d="M 390 286 C 389.5 288.8 390.5 295.4 387 302.5 C 383.5 309.6 378.5 319 369 328.5 C 359.5 337.9 342 349.7 330 359.2 C 318 368.6 304 378.8 297 385.1 C 290 391.4 289.5 393.8 288 396.9 C 286.5 400.1 288 402.8 288 404 L 192 404 C 192 402.8 193.5 400.1 192 396.9 C 190.5 393.8 190 391.4 183 385.1 C 176 378.8 162 368.6 150 359.2 C 138 349.7 120.5 337.9 111 328.5 C 101.5 319 96.5 309.6 93 302.5 C 89.5 295.4 90.5 288.8 90 286 Z"/></clipPath>
+  </defs>
+  <rect width="480" height="480" fill="#E3E8E3"/>
+  <circle cx="240" cy="236" r="196" fill="#FFFFFF" fill-opacity="0.45"/>
+  <ellipse cx="240" cy="410" rx="81.6" ry="10" fill="#1D2A26" fill-opacity="0.1"/>
+  
+  <path d="M 390 286 C 389.5 288.8 390.5 295.4 387 302.5 C 383.5 309.6 378.5 319 369 328.5 C 359.5 337.9 342 349.7 330 359.2 C 318 368.6 304 378.8 297 385.1 C 290 391.4 289.5 393.8 288 396.9 C 286.5 400.1 288 402.8 288 404 L 192 404 C 192 402.8 193.5 400.1 192 396.9 C 190.5 393.8 190 391.4 183 385.1 C 176 378.8 162 368.6 150 359.2 C 138 349.7 120.5 337.9 111 328.5 C 101.5 319 96.5 309.6 93 302.5 C 89.5 295.4 90.5 288.8 90 286 Z" fill="url(#g)" stroke="#8B877E" stroke-width="2" stroke-linejoin="round"/><ellipse cx="240" cy="286" rx="150" ry="25.5" fill="#C4BEB3" stroke="#8B877E" stroke-width="2"/><path d="M 151.8 302.5 C 153.6 306.8 156.9 319 162.6 328.5 C 168.3 337.9 182.1 354 186 359.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="7" stroke-linecap="round"/>
+  <rect x="192" y="401" width="96" height="9" rx="3" fill="#B8A48E"/>
+  
+</svg>

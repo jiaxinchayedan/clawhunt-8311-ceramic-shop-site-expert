@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>详情 · 素埏手作陶瓷｜电商店铺 · Visual Coding 网站开发 · 专家</title>
+<meta name="description" content="素埏手作陶瓷器具店铺演示站点：选釉色、尺寸与数量，单价、库存与小计一起变。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/store.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">埏</span>
+      <span class="brand-name">素埏</span>
+      <span class="brand-sub">手作陶瓷器具</span>
+    </a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="index.html">全部器物</a>
+      <button type="button" class="btn btn-ghost" id="cart-toggle" aria-expanded="false" aria-controls="drawer">
+        购物车 <span class="badge" data-cart-count>0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <nav class="crumb" id="crumb" aria-label="面包屑">
+    <a href="index.html">全部器物</a> <span aria-hidden="true">/</span>
+    <span id="crumb-cat"></span> <span aria-hidden="true">/</span>
+    <span id="crumb-title"></span>
+  </nav>
+
+  <div class="empty" id="detail-missing" hidden>
+    <p class="empty-title">没有找到这件器物</p>
+    <p class="empty-text">链接里的商品编号不对，或者这件器物已经下架。</p>
+    <a class="btn" href="index.html">回到列表</a>
+  </div>
+
+  <div class="shop-body" id="shop-body">
+    <section class="detail" id="detail" aria-labelledby="detail-title">
+      <div class="detail-media">
+        <img id="detail-img" alt="" width="480" height="480">
+        <p class="detail-caption" id="detail-caption"></p>
+      </div>
+
+      <div class="detail-info">
+        <div>
+          <p class="detail-cat" id="detail-cat"></p>
+          <h1 class="detail-title" id="detail-title"></h1>
+        </div>
+
+        <dl class="readouts">
+          <div class="readout"><dt>单价</dt><dd id="read-price">—</dd></div>
+          <div class="readout"><dt>库存</dt><dd id="read-stock">—</dd></div>
+          <div class="readout"><dt>小计</dt><dd id="read-subtotal">—</dd></div>
+        </dl>
+
+        <div class="option-group">
+          <h2>釉色</h2>
+          <div class="options" id="opt-glaze" role="group" aria-label="釉色"></div>
+        </div>
+
+        <div class="option-group">
+          <h2>尺寸</h2>
+          <div class="options" id="opt-size" role="group" aria-label="尺寸"></div>
+        </div>
+
+        <div class="option-group">
+          <h2><label for="qty">数量</label></h2>
+          <div class="qty-row">
+            <div class="stepper">
+              <button type="button" class="step" id="qty-dec" aria-label="减少数量">−</button>
+              <input class="qty-input" id="qty" type="number" min="1" step="1" value="1" inputmode="numeric">
+              <button type="button" class="step" id="qty-inc" aria-label="增加数量">+</button>
+            </div>
+            <button type="button" class="btn" id="add-to-cart">加入购物车</button>
+          </div>
+        </div>
+
+        <p class="hint" id="detail-hint" aria-live="polite"></p>
+      </div>
+
+      <section class="spec-wrap" aria-labelledby="spec-heading">
+        <h2 class="section-title" id="spec-heading">规格一览</h2>
+        <table class="spec-table" id="spec-table">
+          <thead>
+            <tr>
+              <th scope="col">釉色</th>
+              <th scope="col">容量</th>
+              <th scope="col">单价</th>
+              <th scope="col">库存</th>
+              <th scope="col">状态</th>
+            </tr>
+          </thead>
+          <tbody id="spec-body"></tbody>
+        </table>
+      </section>
+    </section>
+
+    <aside class="drawer" id="drawer" aria-label="购物车" hidden>
+      <div class="drawer-head">
+        <h2 class="drawer-title">购物车</h2>
+        <button type="button" class="btn btn-ghost btn-small" id="drawer-close">收起</button>
+      </div>
+      <ul class="cart-lines" data-cart-lines></ul>
+      <div class="empty empty-cart" data-cart-empty hidden>
+        <p class="empty-title">购物车还是空的</p>
+        <p class="empty-text">挑几件器物，它们会留在这里。</p>
+        <a class="btn btn-ghost" href="index.html">去逛逛</a>
+      </div>
+      <div data-cart-summary>
+        <dl class="totals">
+          <div class="totals-row"><dt>合计</dt><dd data-role="subtotal">¥0.00</dd></div>
+          <div class="totals-row"><dt>满减</dt><dd data-role="discount">¥0.00</dd></div>
+          <div class="totals-row"><dt>运费</dt><dd data-role="shipping">¥0.00</dd></div>
+          <div class="totals-row is-total"><dt>应付</dt><dd data-role="total">¥0.00</dd></div>
+        </dl>
+        <p class="promo-hint" data-role="promo-hint" aria-live="polite"></p>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" class="btn" data-cart-checkout>去结算</button>
+        <button type="button" class="btn btn-ghost" data-cart-clear>清空购物车</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>素埏手作陶瓷器具 · 演示站点：自拟委托样本，不接真实订单与支付。</p>
+</footer>
+
+<script src="src/sku_data.js"></script>
+<script src="src/derive.js"></script>
+<script src="src/cart_store.js"></script>
+<script>
+/* 详情页：选釉色、尺寸与数量，单价、库存与小计三个读数一起变。 */
+(function () {
+  'use strict';
+
+  var D = window.ShopDerive;
+  var C = window.ShopCart;
+  var catalog = D.buildCatalog(window.SHOP_SKUS);
+  var params = new URLSearchParams(window.location.search);
+  var wanted = params.get('id');
+  var product = null;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function swatch(glaze) {
+    var dot = el('span', 'swatch');
+    dot.style.backgroundColor = D.glazeHex(glaze);
+    dot.setAttribute('aria-hidden', 'true');
+    return dot;
+  }
+  function validQty(qty) { return Math.floor(qty) === qty && qty >= 1; }
+  function parseQty(raw) {
+    var text = String(raw).trim();
+    return /^[0-9]+$/.test(text) ? Number(text) : NaN;
+  }
+
+  catalog.forEach(function (item) { if (item.product_id === wanted) product = item; });
+
+  if (!product) {
+    $('crumb').hidden = true;
+    $('detail').hidden = true;
+    $('detail-missing').hidden = false;
+    return;
+  }
+
+  $('crumb-cat').textContent = product.category;
+  $('crumb-title').textContent = product.title;
+  $('detail-cat').textContent = product.category;
+  $('detail-title').textContent = product.title;
+  $('detail-img').src = product.image;
+  $('detail-img').alt = product.title + ' 主图';
+
+  var mainGlaze = product.glazes[0].name;
+  var state = { glaze: mainGlaze, size: product.glazes[0].sizes[0].size_ml, qty: 1 };
+  var wantGlaze = params.get('glaze');
+  var wantSize = Number(params.get('size'));
+  product.glazes.forEach(function (group) {
+    if (group.name !== wantGlaze) return;
+    state.glaze = group.name;
+    state.size = group.sizes[0].size_ml;
+    group.sizes.forEach(function (sku) { if (sku.size_ml === wantSize) state.size = sku.size_ml; });
+  });
+
+  var optGlaze = $('opt-glaze');
+  var optSize = $('opt-size');
+  var qtyInput = $('qty');
+  var hint = $('detail-hint');
+
+  function sizes() {
+    var list = [];
+    product.glazes.forEach(function (group) { if (group.name === state.glaze) list = group.sizes; });
+    return list;
+  }
+  function sku() { return D.findSku(product, state.glaze, state.size); }
+
+  function press(box, attr, value) {
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute(attr) === value ? 'true' : 'false');
+    });
+  }
+
+  function renderGlazes() {
+    optGlaze.textContent = '';
+    product.glazes.forEach(function (group) {
+      var button = el('button', 'chip');
+      button.type = 'button';
+      button.setAttribute('data-glaze', group.name);
+      button.setAttribute('aria-pressed', group.name === state.glaze ? 'true' : 'false');
+      button.appendChild(swatch(group.name));
+      button.appendChild(el('span', 'chip-name', group.name));
+      optGlaze.appendChild(button);
+    });
+  }
+
+  /* 尺寸选项只列当前釉色下有的尺寸。 */
+  function renderSizes() {
+    optSize.textContent = '';
+    sizes().forEach(function (item) {
+      var button = el('button', 'chip');
+      button.type = 'button';
+      button.setAttribute('data-size', String(item.size_ml));
+      button.setAttribute('aria-pressed', item.size_ml === state.size ? 'true' : 'false');
+      button.appendChild(el('span', 'chip-name', D.sizeLabel(item.size_ml)));
+      optSize.appendChild(button);
+    });
+  }
+
+  function renderSpec() {
+    var body = $('spec-body');
+    var current = sku();
+    body.textContent = '';
+    product.skus.forEach(function (row) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-sku', row.sku);
+      tr.setAttribute('data-product-id', row.product_id);
+      if (current && row.sku === current.sku) {
+        tr.className = 'is-current';
+        tr.setAttribute('aria-current', 'true');
+      }
+      var glazeCell = document.createElement('td');
+      var glazeBox = el('span', 'cell-glaze');
+      glazeBox.appendChild(swatch(row.glaze));
+      glazeBox.appendChild(el('span', '', row.glaze));
+      glazeCell.appendChild(glazeBox);
+      tr.appendChild(glazeCell);
+      tr.appendChild(el('td', '', D.sizeLabel(row.size_ml)));
+      tr.appendChild(el('td', '', D.formatCents(row.unit_price_cents)));
+      tr.appendChild(el('td', '', String(row.stock)));
+      tr.appendChild(el('td', '', row.stock > 0 ? '在售' : '已售罄'));
+      body.appendChild(tr);
+    });
+  }
+
+  function statusText(item, qty) {
+    if (item.stock === 0) return '这个规格已售罄，换一个釉色或尺寸看看。';
+    if (!validQty(qty)) return '请输入 1 以上的整数数量。';
+    if (qty > item.stock) return '库存只剩 ' + item.stock + ' 件，请把数量调到 ' + item.stock + ' 件以内。';
+    return '';
+  }
+
+  function renderReadouts() {
+    var item = sku();
+    var qty = state.qty;
+    var ok = validQty(qty);
+    var usable = ok && qty <= item.stock;
+    $('read-price').textContent = D.formatCents(item.unit_price_cents);
+    $('read-stock').textContent = item.stock > 0 ? item.stock + ' 件' : '已售罄';
+    $('read-subtotal').textContent = (item.stock > 0 && usable) ? D.formatCents(item.unit_price_cents * qty) : '—';
+    $('add-to-cart').disabled = item.stock === 0 || !ok || qty > item.stock;
+    $('qty-dec').disabled = !(ok && qty > 1);
+    $('qty-inc').disabled = item.stock === 0 || !ok || qty >= item.stock;
+    hint.textContent = statusText(item, qty);
+    $('detail-caption').textContent = '主图以「' + mainGlaze + '」釉示意' +
+      (state.glaze === mainGlaze ? '。' : '，当前选的是「' + state.glaze + '」釉。');
+    renderSpec();
+  }
+
+  optGlaze.addEventListener('click', function (event) {
+    var button = event.target.closest('button[data-glaze]');
+    if (!button) return;
+    var glaze = button.getAttribute('data-glaze');
+    if (glaze === state.glaze) return;
+    state.glaze = glaze;
+    var list = sizes();
+    var keep = list.some(function (item) { return item.size_ml === state.size; });
+    if (!keep) state.size = list[0].size_ml;
+    press(optGlaze, 'data-glaze', glaze);
+    renderSizes();
+    renderReadouts();
+  });
+
+  optSize.addEventListener('click', function (event) {
+    var button = event.target.closest('button[data-size]');
+    if (!button) return;
+    state.size = Number(button.getAttribute('data-size'));
+    press(optSize, 'data-size', String(state.size));
+    renderReadouts();
+  });
+
+  qtyInput.addEventListener('input', function () {
+    state.qty = parseQty(qtyInput.value);
+    renderReadouts();
+  });
+
+  function step(delta) {
+    var item = sku();
+    if (!validQty(state.qty)) state.qty = 1;
+    var next = state.qty + delta;
+    if (next < 1 || next > item.stock) return;
+    state.qty = next;
+    qtyInput.value = String(next);
+    renderReadouts();
+  }
+  $('qty-dec').addEventListener('click', function () { step(-1); });
+  $('qty-inc').addEventListener('click', function () { step(1); });
+
+  $('add-to-cart').addEventListener('click', function () {
+    var item = sku();
+    var result = C.add(item.sku, state.qty);
+    if (result.ok && result.reason === 'partial') {
+      hint.textContent = '库存不足，只加了 ' + result.added + ' 件，购物车里共 ' + result.lineQty + ' 件。';
+    } else if (result.ok) {
+      hint.textContent = '已加入购物车：' + item.title + ' ' + item.glaze + ' ' + D.sizeLabel(item.size_ml) +
+        ' × ' + result.added + '，购物车里共 ' + result.lineQty + ' 件。';
+    } else if (result.reason === 'stock') {
+      hint.textContent = '购物车里已有 ' + result.lineQty + ' 件，已到库存上限。';
+    } else if (result.reason === 'soldout') {
+      hint.textContent = '这个规格已售罄。';
+    }
+  });
+
+  renderGlazes();
+  renderSizes();
+  renderReadouts();
+})();
+</script>
+</body>
+</html>

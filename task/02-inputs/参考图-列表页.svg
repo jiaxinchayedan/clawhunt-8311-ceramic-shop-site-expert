@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" fill="#1D2A26">
+  <title>素埏列表页参考图：筛选区在上，四列网格，抽屉占右侧独立一列</title>
+
+  <!-- 页面底色 -->
+  <rect width="1440" height="900" fill="#EEF1EC"/>
+
+  <!-- 页头 -->
+  <rect width="1440" height="70" fill="#F7F9F6"/>
+  <line x1="0" y1="70" x2="1440" y2="70" stroke="#D3DBD5"/>
+  <circle cx="50" cy="35" r="18" fill="#2E6B5A"/>
+  <text x="50" y="41" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="19" fill="#F7F9F6">埏</text>
+  <text x="78" y="43" font-family="'Songti SC','STSong','SimSun',serif" font-size="24" letter-spacing="2">素埏</text>
+  <text x="142" y="42" font-size="13" fill="#4F605A" letter-spacing="1">手作陶瓷器具</text>
+  <text x="1256" y="41" text-anchor="end" fill="#2E6B5A">全部器物</text>
+  <rect x="1272" y="15" width="136" height="40" rx="8" fill="none" stroke="#D3DBD5"/>
+  <text x="1290" y="41">购物车</text>
+  <circle cx="1382" cy="35" r="11" fill="#2E6B5A"/>
+  <text id="ref-badge" x="1382" y="39" text-anchor="middle" font-size="12" fill="#F7F9F6">4</text>
+
+  <!-- 页面标题 -->
+  <text x="32" y="118" font-family="'Songti SC','STSong','SimSun',serif" font-size="28" font-weight="600">在售器物</text>
+
+  <!-- 筛选区：分类一行，釉色与价格上限一行 -->
+  <rect x="32" y="140" width="1376" height="170" rx="10" fill="#F7F9F6" stroke="#D3DBD5"/>
+
+  <g>
+    <rect x="52" y="160" width="88" height="36" rx="18" fill="#2E6B5A"/>
+    <text x="96" y="183" text-anchor="middle" fill="#F7F9F6">全部 40</text>
+    <rect x="150" y="160" width="80" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <text x="190" y="183" text-anchor="middle">餐具 12</text>
+    <rect x="240" y="160" width="80" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <text x="280" y="183" text-anchor="middle">茶具 12</text>
+    <rect x="330" y="160" width="80" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <text x="370" y="183" text-anchor="middle">花器 8</text>
+    <rect x="420" y="160" width="80" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <text x="460" y="183" text-anchor="middle">摆件 8</text>
+  </g>
+
+  <g>
+    <rect x="52" y="226" width="110" height="36" rx="18" fill="#2E6B5A"/>
+    <text x="107" y="249" text-anchor="middle" fill="#F7F9F6">全部釉色 40</text>
+    <rect x="172" y="226" width="86" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <circle cx="192" cy="244" r="6" fill="#B5714A" stroke="#4F605A"/>
+    <text x="226" y="249" text-anchor="middle">赭石 10</text>
+    <rect x="268" y="226" width="86" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <circle cx="288" cy="244" r="6" fill="#C9A6B0" stroke="#4F605A"/>
+    <text x="322" y="249" text-anchor="middle">藕荷 7</text>
+    <rect x="364" y="226" width="86" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <circle cx="384" cy="244" r="6" fill="#7A4B33" stroke="#4F605A"/>
+    <text x="418" y="249" text-anchor="middle">栗壳 6</text>
+    <rect x="460" y="226" width="86" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <circle cx="480" cy="244" r="6" fill="#7E9A6B" stroke="#4F605A"/>
+    <text x="514" y="249" text-anchor="middle">苔绿 12</text>
+    <rect x="556" y="226" width="86" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <circle cx="576" cy="244" r="6" fill="#EFE8DA" stroke="#4F605A"/>
+    <text x="610" y="249" text-anchor="middle">奶白 10</text>
+    <rect x="652" y="226" width="86" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <circle cx="672" cy="244" r="6" fill="#D2A445" stroke="#4F605A"/>
+    <text x="706" y="249" text-anchor="middle">姜黄 8</text>
+    <rect x="748" y="226" width="86" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <circle cx="768" cy="244" r="6" fill="#3A3A3C" stroke="#4F605A"/>
+    <text x="802" y="249" text-anchor="middle">松烟 11</text>
+    <rect x="844" y="226" width="86" height="36" rx="18" fill="none" stroke="#D3DBD5"/>
+    <circle cx="864" cy="244" r="6" fill="#8FA9BD" stroke="#4F605A"/>
+    <text x="898" y="249" text-anchor="middle">雾蓝 8</text>
+  </g>
+
+  <g>
+    <text x="1048" y="242" fill="#4F605A">价格上限</text>
+    <text id="ref-price-cap" x="1388" y="242" text-anchor="end" font-size="17" font-weight="600">¥426.00</text>
+    <rect x="1048" y="258" width="340" height="6" rx="3" fill="#2E6B5A"/>
+    <circle cx="1388" cy="261" r="9" fill="#2E6B5A"/>
+    <text id="ref-price-min" x="1048" y="290" font-size="12" fill="#4F605A">¥18.00</text>
+    <text id="ref-price-max" x="1388" y="290" text-anchor="end" font-size="12" fill="#4F605A">¥426.00</text>
+  </g>
+
+  <!-- 结果计数与重置 -->
+  <text x="32" y="358" fill="#4F605A">共 40 件</text>
+  <rect x="924" y="334" width="100" height="34" rx="8" fill="none" stroke="#D3DBD5"/>
+  <text x="974" y="356" text-anchor="middle">重置筛选</text>
+
+  <!-- 商品网格：四列；抽屉打开时卡片变窄但仍是四列 -->
+  <g>
+    <g id="ref-card1" data-product-id="BJ05" transform="translate(32,372)">
+      <rect width="233" height="383" rx="10" fill="#F7F9F6" stroke="#D3DBD5"/>
+      <rect width="233" height="233" fill="#E3E8E3"/>
+      <ellipse cx="116" cy="150" rx="62" ry="20" fill="#B5714A"/>
+      <ellipse cx="116" cy="112" rx="44" ry="16" fill="#B5714A"/>
+      <ellipse cx="116" cy="82" rx="28" ry="12" fill="#B5714A"/>
+      <text x="16" y="259" font-size="12" fill="#4F605A">摆件</text>
+      <text x="16" y="285" font-family="'Songti SC','STSong','SimSun',serif" font-size="17" font-weight="600">叠石摆件</text>
+      <circle cx="22" cy="305" r="6" fill="#B5714A" stroke="#4F605A"/>
+      <text x="36" y="310" font-size="13" fill="#4F605A">赭石</text>
+      <text id="ref-card1-price" x="16" y="338" font-size="16" font-weight="600">¥18.00 – ¥35.81</text>
+      <text x="16" y="362" font-size="13" fill="#4F605A">库存 22 件</text>
+    </g>
+    <g id="ref-card2" data-product-id="BJ04" transform="translate(285,372)">
+      <rect width="233" height="383" rx="10" fill="#F7F9F6" stroke="#D3DBD5"/>
+      <rect width="233" height="233" fill="#E3E8E3"/>
+      <path d="M116 70 C150 96 176 112 150 150 C138 168 94 168 82 150 C56 112 82 96 116 70 Z" fill="#C9A6B0"/>
+      <text x="16" y="259" font-size="12" fill="#4F605A">摆件</text>
+      <text x="16" y="285" font-family="'Songti SC','STSong','SimSun',serif" font-size="17" font-weight="600">陶土小陀螺</text>
+      <circle cx="22" cy="305" r="6" fill="#C9A6B0" stroke="#4F605A"/>
+      <circle cx="42" cy="305" r="6" fill="#D2A445" stroke="#4F605A"/>
+      <circle cx="62" cy="305" r="6" fill="#7A4B33" stroke="#4F605A"/>
+      <text x="76" y="310" font-size="13" fill="#4F605A">藕荷 / 姜黄 / 栗壳</text>
+      <text id="ref-card2-price" x="16" y="338" font-size="16" font-weight="600">¥22.57 – ¥42.94</text>
+      <text x="16" y="362" font-size="13" fill="#4F605A">库存 24 件</text>
+    </g>
+    <g id="ref-card3" data-product-id="BJ02" transform="translate(538,372)">
+      <rect width="233" height="383" rx="10" fill="#F7F9F6" stroke="#D3DBD5"/>
+      <rect width="233" height="233" fill="#E3E8E3"/>
+      <path d="M56 150 C56 96 92 78 116 78 C140 78 176 96 176 150 Z" fill="#C9A6B0"/>
+      <rect x="100" y="150" width="32" height="44" rx="10" fill="#E4CFD5"/>
+      <text x="16" y="259" font-size="12" fill="#4F605A">摆件</text>
+      <text x="16" y="285" font-family="'Songti SC','STSong','SimSun',serif" font-size="17" font-weight="600">素烧小蘑菇</text>
+      <circle cx="22" cy="305" r="6" fill="#C9A6B0" stroke="#4F605A"/>
+      <circle cx="42" cy="305" r="6" fill="#D2A445" stroke="#4F605A"/>
+      <text x="56" y="310" font-size="13" fill="#4F605A">藕荷 / 姜黄</text>
+      <text id="ref-card3-price" x="16" y="338" font-size="16" font-weight="600">¥24.19 – ¥43.87</text>
+      <text x="16" y="362" font-size="13" fill="#4F605A">库存 20 件</text>
+    </g>
+    <g id="ref-card4" data-product-id="BJ08" transform="translate(791,372)">
+      <rect width="233" height="383" rx="10" fill="#F7F9F6" stroke="#D3DBD5"/>
+      <rect width="233" height="233" fill="#E3E8E3"/>
+      <path d="M84 176 C90 132 96 100 106 88 C112 82 120 82 126 88 C136 100 142 132 148 176 Z" fill="#C9A6B0"/>
+      <circle cx="116" cy="80" r="6" fill="none" stroke="#A5808B" stroke-width="3"/>
+      <text x="16" y="259" font-size="12" fill="#4F605A">摆件</text>
+      <text x="16" y="285" font-family="'Songti SC','STSong','SimSun',serif" font-size="17" font-weight="600">小陶铃</text>
+      <circle cx="22" cy="305" r="6" fill="#C9A6B0" stroke="#4F605A"/>
+      <circle cx="42" cy="305" r="6" fill="#B5714A" stroke="#4F605A"/>
+      <circle cx="62" cy="305" r="6" fill="#3A3A3C" stroke="#4F605A"/>
+      <text x="76" y="310" font-size="13" fill="#4F605A">藕荷 / 赭石 / 松烟</text>
+      <text id="ref-card4-price" x="16" y="338" font-size="16" font-weight="600">¥24.19 – ¥45.15</text>
+      <text x="16" y="362" font-size="13" fill="#4F605A">库存 20 件</text>
+    </g>
+  </g>
+
+  <!-- 第二行只露出图片区 -->
+  <g>
+    <rect x="32" y="775" width="233" height="233" rx="10" fill="#E3E8E3"/>
+    <rect x="285" y="775" width="233" height="233" rx="10" fill="#E3E8E3"/>
+    <rect x="538" y="775" width="233" height="233" rx="10" fill="#E3E8E3"/>
+    <rect x="791" y="775" width="233" height="233" rx="10" fill="#E3E8E3"/>
+  </g>
+
+  <!-- 购物车抽屉：独立一列，不压在卡片上 -->
+  <g>
+    <rect x="1048" y="372" width="360" height="500" rx="10" fill="#F7F9F6" stroke="#D3DBD5"/>
+    <text x="1068" y="410" font-family="'Songti SC','STSong','SimSun',serif" font-size="20" font-weight="600">购物车</text>
+    <rect x="1336" y="388" width="52" height="30" rx="8" fill="none" stroke="#D3DBD5"/>
+    <text x="1362" y="408" text-anchor="middle" font-size="13">收起</text>
+
+    <!-- 抽屉里的金额都带 id，check.py 的 S13 按两份 CSV 逐项核对 -->
+    <g id="ref-line1" data-sku="CJ01-NB-220">
+      <text x="1068" y="450" font-weight="600">柴烧手握杯</text>
+      <text x="1388" y="450" text-anchor="end" fill="#4F605A" font-size="13">删除</text>
+      <text x="1068" y="472" font-size="13" fill="#4F605A">奶白 · 220 ml · <tspan id="ref-line1-price">¥66.33</tspan></text>
+      <rect x="1068" y="486" width="106" height="34" rx="8" fill="none" stroke="#D3DBD5"/>
+      <text x="1085" y="509" text-anchor="middle" font-size="18">−</text>
+      <text id="ref-line1-qty" x="1121" y="509" text-anchor="middle">3</text>
+      <text x="1157" y="509" text-anchor="middle" font-size="18">+</text>
+      <text id="ref-line1-subtotal" x="1388" y="509" text-anchor="end" font-weight="600">¥198.99</text>
+      <line x1="1068" y1="536" x2="1388" y2="536" stroke="#D3DBD5"/>
+    </g>
+
+    <g id="ref-line2" data-sku="DY07-SY-600">
+      <text x="1068" y="568" font-weight="600">带盖炖盅</text>
+      <text x="1388" y="568" text-anchor="end" fill="#4F605A" font-size="13">删除</text>
+      <text x="1068" y="590" font-size="13" fill="#4F605A">松烟 · 600 ml · <tspan id="ref-line2-price">¥100.00</tspan></text>
+      <rect x="1068" y="604" width="106" height="34" rx="8" fill="none" stroke="#D3DBD5"/>
+      <text x="1085" y="627" text-anchor="middle" font-size="18">−</text>
+      <text id="ref-line2-qty" x="1121" y="627" text-anchor="middle">1</text>
+      <text x="1157" y="627" text-anchor="middle" font-size="18">+</text>
+      <text id="ref-line2-subtotal" x="1388" y="627" text-anchor="end" font-weight="600">¥100.00</text>
+      <line x1="1068" y1="654" x2="1388" y2="654" stroke="#D3DBD5"/>
+    </g>
+
+    <text x="1068" y="684" fill="#4F605A">合计</text>
+    <text id="ref-total" x="1388" y="684" text-anchor="end">¥298.99</text>
+    <text x="1068" y="710" fill="#4F605A">满减</text>
+    <text id="ref-discount" x="1388" y="710" text-anchor="end">−¥10.00</text>
+    <text x="1068" y="736" fill="#4F605A">运费</text>
+    <text id="ref-shipping" x="1388" y="736" text-anchor="end">¥12.00</text>
+    <line x1="1068" y1="750" x2="1388" y2="750" stroke="#D3DBD5"/>
+    <text x="1068" y="780" font-size="18" font-weight="600">应付</text>
+    <text id="ref-payable" x="1388" y="780" text-anchor="end" font-size="18" font-weight="600">¥300.99</text>
+    <text id="ref-hint" x="1068" y="804" font-size="13" fill="#4F605A">再买 ¥0.01 可减 ¥20.00</text>
+
+    <rect x="1068" y="818" width="320" height="40" rx="8" fill="#2E6B5A"/>
+    <text x="1228" y="843" text-anchor="middle" fill="#F7F9F6">去结算</text>
+  </g>
+</svg>
